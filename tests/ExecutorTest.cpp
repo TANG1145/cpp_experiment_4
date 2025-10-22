@@ -83,4 +83,52 @@ namespace adas{
         const Pose target({0,-1,'S'});//如果执行M指令正确，新的姿势应该是targrt:{0,-1,'S'}
         ASSERT_EQ(target, executor->Query());//当M指令执行完，executor->Query()返回的汽车姿势应该等于target:{0,-1,'S'}
     }
+    //测试用例7
+    TEST(ExecutorTest, should_return_facing_N_given_command_is_L_and_facing_is_E){
+        //given
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'E'}));//给了初始姿势，当前朝向是E，起点（0，0）
+
+        //when 
+        executor->Execute("L");
+
+        //then
+        const Pose target({0,0,'N'});//如果执行L指令正确，新的姿势应该是targrt:{0,0,'N'}
+        ASSERT_EQ(target, executor->Query());//当M指令执行完，executor->Query()返回的汽车姿势应该等于target:{0,0,'N'}
+    }
+    //测试用例8
+    TEST(ExecutorTest, should_return_facing_W_given_command_is_L_and_facing_is_N){
+        //given
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'N'}));//给了初始姿势，当前朝向是N，起点（0，0）
+
+        //when 
+        executor->Execute("L");
+
+        //then
+        const Pose target({0,0,'W'});//如果执行M指令正确，新的姿势应该是targrt:{0,0,'W'}
+        ASSERT_EQ(target, executor->Query());//当M指令执行完，executor->Query()返回的汽车姿势应该等于target:{0,0,'W'}
+    }
+    //测试用例9
+    TEST(ExecutorTest, should_return_facing_S_given_command_is_L_and_facing_is_W){
+        //given
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'W'}));//给了初始姿势，当前朝向是W，起点（0，0）
+
+        //when 
+        executor->Execute("L");
+
+        //then
+        const Pose target({0,0,'S'});//如果执行M指令正确，新的姿势应该是targrt:{0,0,'S'}
+        ASSERT_EQ(target, executor->Query());//当M指令执行完，executor->Query()返回的汽车姿势应该等于target:{0,0,'S'}
+    }
+    //测试用例10
+    TEST(ExecutorTest, should_return_facing_E_given_command_is_L_and_facing_is_S){
+        //given
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'S'}));//给了初始姿势，当前朝向是S，起点（0，0）
+
+        //when 
+        executor->Execute("L");
+
+        //then
+        const Pose target({0,0,'E'});//如果执行M指令正确，新的姿势应该是targrt:{0,0,'E'}
+        ASSERT_EQ(target, executor->Query());//当M指令执行完，executor->Query()返回的汽车姿势应该等于target:{0,0,'E'}
+    }
 }

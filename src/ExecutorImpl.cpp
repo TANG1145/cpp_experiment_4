@@ -23,6 +23,10 @@ namespace adas{
                 else if(pose.heading == 'N') {++pose.y;}
                 else if(pose.heading == 'S') {--pose.y;}
             }
+            else if(cmd == 'L') //如果是L指令
+            {
+
+            }
         }
     }
 }

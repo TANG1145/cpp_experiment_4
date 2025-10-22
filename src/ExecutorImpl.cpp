@@ -25,7 +25,10 @@ namespace adas{
             }
             else if(cmd == 'L') //如果是L指令
             {
-
+                if(pose.heading=='E') {pose.heading='N';}
+                else if(pose.heading=='N') {pose.heading='W';}
+                else if(pose.heading=='W') {pose.heading='S';}
+                else if(pose.heading=='S') {pose.heading='E';}
             }
         }
     }

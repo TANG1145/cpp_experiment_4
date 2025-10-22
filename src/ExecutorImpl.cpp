@@ -12,6 +12,17 @@ namespace adas{
         return new(std::nothrow) ExecutorImpl(pose);
     }
     void ExecutorImpl::Execute(const std::string &commands) noexcept{
-        //先不给出实现，应该先定义好对应的测试用例
+        //遍历commands里面的每个指令cmd
+        for(const auto cmd:commands)
+        {
+            //如果是M指令
+            if(cmd=='M')
+            {
+                if(pose.heading == 'E') {++pose.x;}
+                else if(pose.heading == 'W') {--pose.x;}
+                else if(pose.heading == 'N') {++pose.y;}
+                else if(pose.heading == 'S') {--pose.y;}
+            }
+        }
     }
 }

@@ -30,6 +30,10 @@ namespace adas{
                 else if(pose.heading=='W') {pose.heading='S';}
                 else if(pose.heading=='S') {pose.heading='E';}
             }
+            else if(cmd=='R') //如果是R指令
+            {
+                
+            }
         }
     }
 }

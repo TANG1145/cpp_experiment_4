@@ -47,4 +47,40 @@ namespace adas{
         const Pose target({1,0,'E'});//如果执行M指令正确，新的姿势应该是targrt:{1,0,'E'}
         ASSERT_EQ(target, executor->Query());//当M指令执行完，executor->Query()返回的汽车姿势应该等于target:{1,0,'E'}
     }
+    //测试用例4 
+    TEST(ExecutorTest, should_return_x_minus_1_given_command_is_M_and_facing_is_W){
+        //given
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'W'}));//给了初始姿势，当前朝向是E，起点（0，0）
+
+        //when 
+        executor->Execute("M");
+
+        //then
+        const Pose target({-1,0,'W'});//如果执行M指令正确，新的姿势应该是targrt:{-1,0,'W'}
+        ASSERT_EQ(target, executor->Query());//当M指令执行完，executor->Query()返回的汽车姿势应该等于target:{-1,0,'W'}
+    }
+    //测试用例5
+    TEST(ExecutorTest, should_return_y_plus_1_given_command_is_M_and_facing_is_N){
+        //given
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'N'}));//给了初始姿势，当前朝向是N，起点（0，0）
+
+        //when 
+        executor->Execute("M");
+
+        //then
+        const Pose target({0,1,'N'});//如果执行M指令正确，新的姿势应该是targrt:{0,1,'N'}
+        ASSERT_EQ(target, executor->Query());//当M指令执行完，executor->Query()返回的汽车姿势应该等于target:{0,1,'N'}
+    }
+    //测试用例6
+    TEST(ExecutorTest, should_return_y_minus_1_given_command_is_M_and_facing_is_S){
+        //given
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'S'}));//给了初始姿势，当前朝向是S，起点（0，0）
+
+        //when 
+        executor->Execute("M");
+
+        //then
+        const Pose target({0,-1,'S'});//如果执行M指令正确，新的姿势应该是targrt:{0,-1,'S'}
+        ASSERT_EQ(target, executor->Query());//当M指令执行完，executor->Query()返回的汽车姿势应该等于target:{0,-1,'S'}
+    }
 }

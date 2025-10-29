@@ -47,7 +47,8 @@ namespace adas{
             }
             else if(cmd=='R') //如果是R指令
             {
-                TurnRight();
+                std::unique_ptr<TurnRightCommand> cmder=std::make_unique<TurnRightCommand>();
+                cmder->DoOperate(*this);
             }
             else if(cmd=='F'){
                 isFast= !isFast;//每次收到F指令，切换isFast

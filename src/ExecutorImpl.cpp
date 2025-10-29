@@ -33,21 +33,22 @@ namespace adas{
         //遍历commands里面的每个指令cmd
         for(const auto cmd:commands)
         {
+            std::unique_ptr<ICommand> cmder;//声明一个ICommand类型的智能指针
             //如果是M指令
             if(cmd=='M')
             {
-                //智能指针指向MoveCommand实例，不用担心delete
-                std::unique_ptr<MoveCommand> cmder=std::make_unique<MoveCommand>();
-                cmder->DoOperate(*this);//执行MoveCommand的Dooperate，即Move
+                //智能指针指向子类MoveCommand实例
+                cmder=std::make_unique<MoveCommand>();
+                cmder->DoOperate(*this);
             }
             else if(cmd == 'L') //如果是L指令
             {  
-                std::unique_ptr<TurnLeftCommand> cmder=std::make_unique<TurnLeftCommand>();
+                cmder=std::make_unique<TurnLeftCommand>();
                 cmder->DoOperate(*this);
             }
             else if(cmd=='R') //如果是R指令
             {
-                std::unique_ptr<TurnRightCommand> cmder=std::make_unique<TurnRightCommand>();
+                cmder=std::make_unique<TurnRightCommand>();
                 cmder->DoOperate(*this);
             }
             else if(cmd=='F'){

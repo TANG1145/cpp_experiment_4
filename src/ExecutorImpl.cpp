@@ -1,5 +1,5 @@
 #include "ExecutorImpl.hpp"
-
+#include "memory"
 #include <new>
 
 namespace adas{
@@ -36,7 +36,9 @@ namespace adas{
             //如果是M指令
             if(cmd=='M')
             {
-                Move();
+                //智能指针指向MoveCommand实例，不用担心delete
+                std::unique_ptr<MoveCommand> cmder=std::make_unique<MoveCommand>();
+                cmder->DoOperate(*this);//执行MoveCommand的Dooperate，即Move
             }
             else if(cmd == 'L') //如果是L指令
             {  

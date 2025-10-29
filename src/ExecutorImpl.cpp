@@ -39,21 +39,21 @@ namespace adas{
             {
                 //智能指针指向子类MoveCommand实例
                 cmder=std::make_unique<MoveCommand>();
-                cmder->DoOperate(*this);
             }
             else if(cmd == 'L') //如果是L指令
             {  
                 cmder=std::make_unique<TurnLeftCommand>();
-                cmder->DoOperate(*this);
             }
             else if(cmd=='R') //如果是R指令
             {
                 cmder=std::make_unique<TurnRightCommand>();
-                cmder->DoOperate(*this);
             }
             else if(cmd=='F'){
                 isFast= !isFast;//每次收到F指令，切换isFast
-            }        
+            }    
+            if(cmder){
+                cmder->DoOperate(*this);
+            }
         }
     }
     

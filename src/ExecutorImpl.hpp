@@ -32,6 +32,8 @@ namespace adas{
         void Move(void) noexcept;
         void TurnLeft(void) noexcept;
         void TurnRight(void) noexcept;
+        void Fast(void) noexcept;//切换加速状态
+        bool IsFast(void) const noexcept;//查询当前是否处于加速状态
         
         class ICommand{
         public:
@@ -59,6 +61,26 @@ namespace adas{
                 executor.TurnRight();
             }
         };
-        
+    // private:
+    //     Pose pose;
+    //     bool fast{false};//记录是否处于加速状态
+    //     class FastCommand{
+    //     public:
+    //         virtual ~FastCommand()=default;
+    //         virtual void DoOperate(ExecutorImpl& ExecutorImpl) const noexcept=0;
+    //     };
+    //     class Fast final : public FastCommand{
+    //     public:
+    //         void DoOperate(ExecutorImpl& executor) const noexcept override{
+    //             executor.Fast();
+    //         }
+    //     };
+    //     class IsFast final : public FastCommand{
+    //     public:
+    //         void DoOperate(ExecutorImpl& executor) const noexcept override{
+    //             executor.IsFast();
+    //         }
+    //     };
+
    };
 }

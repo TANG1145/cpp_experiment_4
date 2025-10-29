@@ -42,7 +42,8 @@ namespace adas{
             }
             else if(cmd == 'L') //如果是L指令
             {  
-                TurnLeft();
+                std::unique_ptr<TurnLeftCommand> cmder=std::make_unique<TurnLeftCommand>();
+                cmder->DoOperate(*this);
             }
             else if(cmd=='R') //如果是R指令
             {

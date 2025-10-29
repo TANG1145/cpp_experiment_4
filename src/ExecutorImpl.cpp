@@ -23,6 +23,12 @@ namespace adas{
         else if(pose.heading=='W') {pose.heading='S';}
         else if(pose.heading=='S') {pose.heading='E';}
     }
+    void ExecutorImpl::TurnRight() noexcept{
+        if(pose.heading=='E') {pose.heading='S';}
+        else if(pose.heading=='S') {pose.heading='W';}
+        else if(pose.heading=='W') {pose.heading='N';}
+        else if(pose.heading=='N') {pose.heading='E';}
+    }
     void ExecutorImpl::Execute(const std::string &commands) noexcept{
         //遍历commands里面的每个指令cmd
         for(const auto cmd:commands)
@@ -38,15 +44,7 @@ namespace adas{
             }
             else if(cmd=='R') //如果是R指令
             {
-                if(!isFast){
-                    if(pose.heading=='E') {pose.heading='S';}
-                    else if(pose.heading=='S') {pose.heading='W';}
-                    else if(pose.heading=='W') {pose.heading='N';}
-                    else if(pose.heading=='N') {pose.heading='E';}
-                }
-                else{
-
-                }
+                TurnRight();
             }
             else if(cmd=='F'){
                 isFast= !isFast;//每次收到F指令，切换isFast

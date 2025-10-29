@@ -27,8 +27,7 @@ namespace adas{
     private:
         //私有数据成员，汽车当前姿态
         Pose pose;
-        //是否处于加速状态，默认是false
-        bool isFast;
+        bool fast{false};//记录是否处于加速状态
         void Move(void) noexcept;
         void TurnLeft(void) noexcept;
         void TurnRight(void) noexcept;
@@ -44,13 +43,19 @@ namespace adas{
         class MoveCommand final : public ICommand{
         public:
             void DoOperate(ExecutorImpl& executor) const noexcept override{
-                executor.Move();
+                if(executor.IsFast()){
+                  executor.Move();  
+                }
+                executor.Move(); 
             }
         };
 
         class TurnLeftCommand final : public ICommand{
         public:
             void DoOperate(ExecutorImpl& executor) const noexcept override{
+                if(executor.IsFast()){
+                    executor.Move();
+                }
                 executor.TurnLeft();
             }
         };
@@ -58,29 +63,18 @@ namespace adas{
         class TurnRightCommand final : public ICommand{
         public:
             void DoOperate(ExecutorImpl& executor) const noexcept override{
+                if(executor.IsFast()){
+                    executor.Move();
+                }
                 executor.TurnRight();
             }
         };
-    // private:
-    //     Pose pose;
-    //     bool fast{false};//记录是否处于加速状态
-    //     class FastCommand{
-    //     public:
-    //         virtual ~FastCommand()=default;
-    //         virtual void DoOperate(ExecutorImpl& ExecutorImpl) const noexcept=0;
-    //     };
-    //     class Fast final : public FastCommand{
-    //     public:
-    //         void DoOperate(ExecutorImpl& executor) const noexcept override{
-    //             executor.Fast();
-    //         }
-    //     };
-    //     class IsFast final : public FastCommand{
-    //     public:
-    //         void DoOperate(ExecutorImpl& executor) const noexcept override{
-    //             executor.IsFast();
-    //         }
-    //     };
+        class FastCommand final : public ICommand{
+        public:
+            void DoOperate(ExecutorImpl& executor) const noexcept override{
+                executor.Fast();
+            }
+        };
 
    };
 }

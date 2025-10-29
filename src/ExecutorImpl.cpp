@@ -3,7 +3,7 @@
 #include <new>
 
 namespace adas{
-    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept :pose(pose), isFast(false) {}
+    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept :pose(pose), fast(false) {}
 
     Pose ExecutorImpl::Query(void) const noexcept{
         return pose;
@@ -29,6 +29,12 @@ namespace adas{
         else if(pose.heading=='W') {pose.heading='N';}
         else if(pose.heading=='N') {pose.heading='E';}
     }
+    void ExecutorImpl::Fast() noexcept{
+        fast=!fast;
+    }
+    bool ExecutorImpl::IsFast() const noexcept{
+        return fast;
+    }
     void ExecutorImpl::Execute(const std::string &commands) noexcept{
         //遍历commands里面的每个指令cmd
         for(const auto cmd:commands)
@@ -48,8 +54,8 @@ namespace adas{
             {
                 cmder=std::make_unique<TurnRightCommand>();
             }
-            else if(cmd=='F'){
-                isFast= !isFast;//每次收到F指令，切换isFast
+            else if(cmd=='F'){//F指令则切换加速状态
+                cmder=std::make_unique<FastCommand>();
             }    
             if(cmder){
                 cmder->DoOperate(*this);

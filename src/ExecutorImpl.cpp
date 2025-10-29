@@ -17,6 +17,12 @@ namespace adas{
         else if(pose.heading == 'N') {++pose.y;}
         else if(pose.heading == 'S') {--pose.y;}
     }
+    void ExecutorImpl::TurnLeft() noexcept{
+        if(pose.heading=='E') {pose.heading='N';}
+        else if(pose.heading=='N') {pose.heading='W';}
+        else if(pose.heading=='W') {pose.heading='S';}
+        else if(pose.heading=='S') {pose.heading='E';}
+    }
     void ExecutorImpl::Execute(const std::string &commands) noexcept{
         //遍历commands里面的每个指令cmd
         for(const auto cmd:commands)
@@ -24,29 +30,11 @@ namespace adas{
             //如果是M指令
             if(cmd=='M')
             {
-                // if(!isFast){
-                //     if(pose.heading == 'E') {++pose.x;}
-                //     else if(pose.heading == 'W') {--pose.x;}
-                //     else if(pose.heading == 'N') {++pose.y;}
-                //     else if(pose.heading == 'S') {--pose.y;}
-                // }
-                // else{
-                //     //处于加速状态
-                // }
                 Move();
             }
             else if(cmd == 'L') //如果是L指令
-            {
-                if(!isFast){
-                    if(pose.heading=='E') {pose.heading='N';}
-                    else if(pose.heading=='N') {pose.heading='W';}
-                    else if(pose.heading=='W') {pose.heading='S';}
-                    else if(pose.heading=='S') {pose.heading='E';}
-                }             
-                else{
-
-                }   
-                
+            {  
+                TurnLeft();
             }
             else if(cmd=='R') //如果是R指令
             {

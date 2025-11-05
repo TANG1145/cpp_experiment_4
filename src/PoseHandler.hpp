@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Executor.hpp"
-
+#include "Direction.hpp"
 namespace adas {
     class PoseHandler final {
         public:
@@ -19,7 +19,8 @@ namespace adas {
             Pose Query(void) const noexcept ;
         
         private:
-            Pose pose;       //当前位置  
+            Point point;
+            const Direction* facing;  
             bool fast{false};//记录是否处于加速状态    
     };
 }

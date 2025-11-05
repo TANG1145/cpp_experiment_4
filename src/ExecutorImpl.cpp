@@ -14,7 +14,12 @@ namespace adas{
     }
     void ExecutorImpl::Execute(const std::string &commands) noexcept{
         //表驱动
-        std::unordered_map<char, std::function<void(PoseHandler& PoseHandler)>> cmderMap;
+        std::unordered_map<char, std::function<void(PoseHandler& PoseHandler)>> cmderMap{
+            {'M', MoveCommand()},
+            {'L', TurnLeftCommand()},
+            {'R', TurnRightCommand()},
+            {'F', FastCommand()},
+        };
         //建立操作和指令的映射关系
 
         // //前进
@@ -29,10 +34,10 @@ namespace adas{
 
         // //FastCommand fastCommand;
         // cmderMap.emplace('F',fastCommand.operate);
-        cmderMap.emplace('M', MoveCommand());
-        cmderMap.emplace('L', TurnLeftCommand());
-        cmderMap.emplace('R', TurnRightCommand());
-        cmderMap.emplace('F', FastCommand());
+        // cmderMap.emplace('M', MoveCommand());
+        // cmderMap.emplace('L', TurnLeftCommand());
+        // cmderMap.emplace('R', TurnRightCommand());
+        // cmderMap.emplace('F', FastCommand());
         //遍历commands里面的每个指令cmd
         for(const auto cmd:commands)
         {

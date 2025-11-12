@@ -1,8 +1,11 @@
 #include "ExecutorImpl.hpp"
-#include "memory"
-#include <new>
-#include "Command.hpp"
-#include <unordered_map>
+//#include "memory"
+//#include <new>
+//#include "Command.hpp"
+#include "CmderFactory.hpp"
+#include "Singleton.hpp"
+#include <algorithm>
+//#include <unordered_map>
 namespace adas{
     ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept : poseHandler(pose) {}
 
@@ -13,23 +16,14 @@ namespace adas{
         return new(std::nothrow) ExecutorImpl(pose);
     }
     void ExecutorImpl::Execute(const std::string &commands) noexcept{
-        //表驱动
-        std::unordered_map<char, std::function<void(PoseHandler& PoseHandler)>> cmderMap{
-            {'M', MoveCommand()},
-            {'L', TurnLeftCommand()},
-            {'R', TurnRightCommand()},
-            {'F', FastCommand()},
-            {'B',ReverseCommand()},
-        };
-        for(const auto cmd:commands)
-        {
-            //根据操作查找表驱动
-            const auto it = cmderMap.find(cmd);
-            //如果找到表驱动，执行操作对应的指令
-            if(it !=cmderMap.end()){
-                it->second(poseHandler);//可以直接作为函数使用
+        const auto cmders = Singleton<CmderFactory>::Instance().GetCmders(commands);//使用指令工厂获取指令字符串对应的操作列表
+        std::for_each(
+            cmders.begin(),
+            cmders.end(),
+            [this](const std::function<void(PoseHandler &poseHandler)> &cmder) noexcept {
+                cmder(poseHandler);
             }
-        }
+         );
     }
     
 }

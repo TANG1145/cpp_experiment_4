@@ -1,0 +1,28 @@
+#pragma once
+#include <functional>
+#include <list>
+#include <unordered_map>
+#include "Command.hpp"
+namespace adas {
+    class CmderFactory final {
+    public:
+        //删除构造和赋值函数，防止生成多个实例
+        CmderFactory(void) = default;
+        ~CmderFactory(void) = default;
+
+        CmderFactory(const CmderFactory&) = delete;
+        CmderFactory& operator=(const CmderFactory&) = delete;
+
+    public:
+        std::list<std::function<void(PoseHandler& poseHandler)>> GetCmders(const std::string& commands) const noexcept;
+    
+    private:
+        const std::unordered_map<char, std::function<void(PoseHandler& poseHandler)>> cmderMap {
+            {'M', MoveCommand()},
+            {'L', TurnLeftCommand()},
+            {'R', TurnRightCommand()},
+            {'F', FastCommand()},
+            {'B',ReverseCommand()},
+        };
+    };
+}

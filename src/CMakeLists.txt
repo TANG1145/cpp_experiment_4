@@ -30,3 +30,7 @@ ADD_LIBRARY(${PROJECT_NAME} ${SOURCE})
 #Specify include directories to use when compiling a given target.（为构建目标添加头文件搜索目录）
 #The named <target> must have been created by a command such as add_executable() or add_library() and must not be an ALIAS target.
 TARGET_INCLUDE_DIRECTORIES(${PROJECT_NAME} PUBLIC "${INCLUDE}")
+target_include_directories(EXPERIMENT4STUDENT PUBLIC 
+    core
+    cmder
+)

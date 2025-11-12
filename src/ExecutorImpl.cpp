@@ -7,6 +7,9 @@
 #include <algorithm>
 //#include <unordered_map>
 namespace adas{
+    using Cmder = std::function<void(PoseHandler& poseHandler)>;
+    
+
     ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept : poseHandler(pose) {}
 
     Pose ExecutorImpl::Query(void) const noexcept{
@@ -20,7 +23,7 @@ namespace adas{
         std::for_each(
             cmders.begin(),
             cmders.end(),
-            [this](const std::function<void(PoseHandler &poseHandler)> &cmder) noexcept {
+            [this](const Cmder &cmder) noexcept {
                 cmder(poseHandler);
             }
          );

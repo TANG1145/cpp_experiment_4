@@ -69,7 +69,10 @@
         "semaphore": "cpp",
         "span": "cpp",
         "text_encoding": "cpp",
-        "cinttypes": "cpp"
+        "cinttypes": "cpp",
+        "executor": "cpp",
+        "netfwd": "cpp",
+        "future": "cpp"
     },
     "editor.formatOnPaste": true,
     "editor.formatOnSave": true,

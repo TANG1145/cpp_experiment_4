@@ -10,7 +10,7 @@ namespace adas{
             return instance;
         }
         //删除构造方式
-        Sinleton(const Singleton&) = delete;
+        Singleton(const Singleton&) = delete;
         Singleton& operator=(const Singleton&) = delete;
 
     private:

@@ -12,7 +12,7 @@ namespace adas{
     Pose ExecutorImpl::Query(void) const noexcept{
         return poseHandler.Query();
     }
-    Executor *Executor::NewExecutor(const Pose &pose) noexcept{
+    Executor *Executor::NewExecutor(const Pose &pose,const ExecutorType executorType) noexcept{
         return new(std::nothrow) ExecutorImpl(pose);
     }
     void ExecutorImpl::Execute(const std::string &commands) noexcept{
